@@ -236,7 +236,7 @@ FSYN_WEBDAV_URL=http://127.0.0.1:8765/ scripts/fsynxte01.sh target/classes
 
 ---
 
-## Format XML et validation : `<nom>.sync`
+## Format XML et validation
 
 Le sujet demande un fichier unique par profil. Profil et registre sont rangés dans `<nom>.sync`, dans le dossier désigné par `FILESYNC_HOME`, ou à défaut dans le répertoire courant. Recréer un profil repart donc d’un registre vide, par construction.
 
