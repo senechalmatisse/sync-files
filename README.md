@@ -22,18 +22,10 @@ Un quatrième programme, `filesync` (`fr.univrouen.filesync.bootstrap.FileSyncAp
 ## Sommaire
 
 - [Comprendre la synchronisation à trois voies](#comprendre-la-synchronisation-à-trois-voies)
-- [Déroulement d'une synchronisation](#déroulement-dune-synchronisation)
-- [Fonctionnalités](#fonctionnalités)
-- [Format du profil et du registre](#format-du-profil-et-du-registre)
+- [Exécution](#execution)
+- [Tests](#tests)
+- [Format XML et validation](#format-xml-et-validation)
 - [Architecture logicielle](#architecture-logicielle)
-- [Patrons de conception : problèmes et solutions](#patrons-de-conception--problèmes-et-solutions)
-- [Principes de conception et sécurité](#principes-de-conception-et-sécurité)
-- [Installation et compilation](#installation-et-compilation)
-- [Utilisation](#utilisation)
-- [Tests et qualité](#tests-et-qualité)
-- [Structure du dépôt](#structure-du-dépôt)
-- [Limites connues et compromis](#limites-connues-et-compromis)
-- [Pistes de lecture](#pistes-de-lecture)
 
 ---
 ## Comprendre la synchronisation à trois voies
