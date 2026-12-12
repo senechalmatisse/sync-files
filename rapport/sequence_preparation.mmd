@@ -1,0 +1,22 @@
+sequenceDiagram
+  participant F as SyncFacade
+  participant S as Synchronize
+  participant R as ProfileRepository
+  participant RF as ReplicaFactory
+  participant FS as FileStore
+  participant P as SyncPlanner
+  F->>S: execute(nom, options)
+  S->>R: find(nom)
+  R-->>S: Profile
+  loop côté A, puis côté B
+    S->>RF: openStore(côté)
+    RF-->>S: FileStore
+    S->>FS: scan(exclusions)
+    FS-->>S: DirectoryEntry
+  end
+  Note over S: Snapshot.of(arbre), par côté<br/>refus si un côté est vide<br/>(sauf #45;#45;force, #45;#45;dry-run)
+  S->>RF: changeDetector()
+  RF-->>S: ChangeDetector
+  S->>P: plan(instantanés A et B,<br/>registre)
+  Note over P: chaîne de règles,<br/>une décision par chemin
+  P-->>S: SyncPlan

@@ -1,0 +1,36 @@
+{
+  "theme": "base",
+  "fontFamily": "DejaVu Sans Condensed, DejaVu Sans, sans-serif",
+  "themeVariables": {
+    "fontFamily": "DejaVu Sans Condensed, DejaVu Sans, sans-serif",
+    "primaryColor": "#E8F0FB",
+    "primaryBorderColor": "#4A4A4A",
+    "primaryTextColor": "#1A1A1A",
+    "actorBkg": "#E8F0FB",
+    "actorBorder": "#4A4A4A",
+    "actorTextColor": "#1A1A1A",
+    "actorLineColor": "#9A9A9A",
+    "signalColor": "#2A2A2A",
+    "signalTextColor": "#1A1A1A",
+    "noteBkgColor": "#FDF5E2",
+    "noteBorderColor": "#B89B52",
+    "noteTextColor": "#1A1A1A",
+    "labelBoxBkgColor": "#F0F0F0",
+    "labelBoxBorderColor": "#8A8A8A",
+    "labelTextColor": "#1A1A1A",
+    "loopTextColor": "#1A1A1A",
+    "activationBkgColor": "#F0F0F0"
+  },
+  "sequence": {
+    "actorMargin": 22,
+    "width": 108,
+    "boxMargin": 6,
+    "noteMargin": 6,
+    "messageMargin": 30,
+    "mirrorActors": false,
+    "actorFontSize": 17,
+    "messageFontSize": 17,
+    "noteFontSize": 16,
+    "useMaxWidth": false
+  }
+}

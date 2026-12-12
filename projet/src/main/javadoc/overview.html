@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>FileSync</title>
+</head>
+<body>
+<p>FileSync synchronise deux dossiers, locaux ou sur un serveur WebDAV, d'après les dates de
+dernière modification et le registre du dernier sync.</p>
+
+<p>Le code suit une architecture en couches dont toutes les dépendances vont vers le domaine :</p>
+<ul>
+  <li><b>domain</b> : les règles du sujet, sans aucune entrée-sortie : état synchronisé,
+      arborescences, détection des changements, table de décision, plan d'actions, et les ports
+      que les adaptateurs implémentent ;</li>
+  <li><b>application</b> : les cas d'usage des programmes, l'exécution du plan, les stratégies de
+      conflit, les événements et les enveloppes d'un côté ; elle ne dépend que du domaine ;</li>
+  <li><b>adapters</b> : la ligne de commande (routeur, contrôleurs et vues), la console, les types
+      de côtés (dossier local, collection WebDAV) et le stockage des profils au format
+      {@code <nom>.sync} ;</li>
+  <li><b>bootstrap</b> : la racine de composition, qui assemble le tout, et les points d'entrée
+      {@code new-profile}, {@code sync}, {@code syncstat} et {@code filesync}.</li>
+</ul>
+
+<p>Ces règles de dépendance sont vérifiées par les tests d'architecture du projet.</p>
+</body>
+</html>
