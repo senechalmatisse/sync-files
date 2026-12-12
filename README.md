@@ -22,7 +22,7 @@ Un quatrième programme, `filesync` (`fr.univrouen.filesync.bootstrap.FileSyncAp
 ## Sommaire
 
 - [Comprendre la synchronisation à trois voies](#comprendre-la-synchronisation-à-trois-voies)
-- [Exécution](#execution)
+- [Exécution](#exécution)
 - [Tests](#tests)
 - [Format XML et validation](#format-xml-et-validation)
 - [Architecture logicielle](#architecture-logicielle)
@@ -60,7 +60,7 @@ Un cas supplémentaire est traité avant cette table : un fichier présent d'un 
 
 ---
 
-## 🚀 Exécution
+## Exécution
 
 ### 🧰 Prérequis
 
@@ -198,7 +198,7 @@ pur (accents échappés), donc lisible quel que soit l’encodage de la console.
 
 ---
 
-## 🧪 Tests
+## Tests
 
 ```console
 ./mvnw test                                   # tous les tests
@@ -236,7 +236,7 @@ FSYN_WEBDAV_URL=http://127.0.0.1:8765/ scripts/fsynxte01.sh target/classes
 
 ---
 
-## 📚 Format XML et validation : `<nom>.sync`
+## Format XML et validation : `<nom>.sync`
 
 Le sujet demande un fichier unique par profil. Profil et registre sont rangés dans `<nom>.sync`, dans le dossier désigné par `FILESYNC_HOME`, ou à défaut dans le répertoire courant. Recréer un profil repart donc d’un registre vide, par construction.
 
@@ -271,7 +271,7 @@ xmllint --noout --valid --path src/main/resources/fr/univrouen/filesync/adapters
 
 ---
 
-## 🧠 Architecture logicielle
+## Architecture logicielle
 
 Architecture hexagonale : toutes les dépendances pointent vers le domaine. Le domaine ne dépend que de lui-même et ne fait aucune entrée-sortie ; l’application ne dépend que du domaine ; les adaptateurs implémentent ses ports ou l’appellent ; seule la racine de composition connaît tout.
 
