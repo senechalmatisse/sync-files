@@ -275,7 +275,7 @@ xmllint --noout --valid --path src/main/resources/fr/univrouen/filesync/adapters
 
 Architecture hexagonale : toutes les dépendances pointent vers le domaine. Le domaine ne dépend que de lui-même et ne fait aucune entrée-sortie ; l’application ne dépend que du domaine ; les adaptateurs implémentent ses ports ou l’appellent ; seule la racine de composition connaît tout.
 
-
+```mermaid
 flowchart TB
 
     subgraph BOOT["bootstrap : racine de composition et programmes"]
@@ -346,6 +346,7 @@ flowchart TB
 
     classDef package fill:#f8f6f0,stroke:#333333,color:#222222,stroke-width:1px
     class boot,cli,view,console,local,webdav,storage,xml,app,usecase,execution,conflict,event,store,state,tree,change,filter,profile,port,action,rule,plan package
+```
 
 ### Patrons de conception
 
