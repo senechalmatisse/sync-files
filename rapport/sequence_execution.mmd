@@ -1,0 +1,27 @@
+sequenceDiagram
+  participant S as Synchronize
+  participant R as ProfileRepository
+  participant E as PlanExecutor
+  participant K as Stratégie de conflit
+  participant A as SyncAction
+  participant FS as FileStore décoré
+  participant L as SyncListener
+  Note over S: enveloppe chaque côté :<br/>Logging( Backup ou DryRun(<br/>Retrying( côté réel ) ) )
+  S->>E: publish(Started)
+  E->>L: on(Started)
+  S->>E: execute(plan, côtés,<br/>registre, stratégie)
+  loop chaque conflit, avant toute écriture
+    E->>K: resolve(conflit)
+    K-->>E: action choisie, ou rien
+  end
+  E->>L: on(PlanReady)
+  loop chaque action, dans l'ordre du plan
+    E->>A: execute(côtés)
+    A->>FS: read, write, delete…
+    A-->>E: ActionResult
+    E->>L: on(ActionDone)
+  end
+  E-->>S: Execution (nouveau registre)
+  S->>R: save(profil mis à jour),<br/>sauf avec #45;#45;dry-run
+  S->>E: publish(Finished)
+  E->>L: on(Finished)

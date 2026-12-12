@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sync.dtd : format du fichier <nom>.sync de FileSync, qui réunit un profil et son registre.
+
+  - side : URI absolue du côté (file:///home/alice/A/, https://serveur/dav/B/), sans identifiants.
+  - exclude : motif glob des chemins à ne pas synchroniser (*.tmp, build/**).
+  - entry : chemin relatif à la racine des deux côtés, segments séparés par "/".
+    Un fichier porte la date de chaque côté lors du dernier sync ; un dossier n'en porte pas.
+  - Dates : ISO 8601 en UTC, fraction de seconde facultative (2026-12-01T10:00:00Z,
+    2026-12-01T10:00:00.123456789Z).
+-->
+<!ELEMENT sync (profile, registry)>
+<!ATTLIST sync version CDATA #FIXED "2">
+
+<!ELEMENT profile (name, side, side, exclude*)>
+<!ATTLIST profile on-conflict (ask|newest|keep-both|prefer-a|prefer-b|skip) "ask">
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT side (#PCDATA)>
+<!ATTLIST side id (A|B) #REQUIRED>
+<!ELEMENT exclude (#PCDATA)>
+
+<!ELEMENT registry (entry*)>
+<!ATTLIST registry last-sync CDATA #IMPLIED>
+<!ELEMENT entry (#PCDATA)>
+<!ATTLIST entry type   (file|directory) "file"
+                date-a CDATA #IMPLIED
+                date-b CDATA #IMPLIED>
