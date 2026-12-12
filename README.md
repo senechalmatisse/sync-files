@@ -11,6 +11,7 @@ L’outil se compose de **trois programmes** en ligne de commande, comme le dema
 | `new-profile` | Crée un profil de synchronisation entre deux répertoires. |
 | `sync`        | Effectue la synchronisation bidirectionnelle.             |
 | `syncstat`    | Affiche les informations d’un profil et de son registre.  |
+
 Un quatrième programme, `filesync` (`fr.univrouen.filesync.bootstrap.FileSyncApp`), les regroupe sous un seul nom : `filesync sync monProfil` équivaut à `sync monProfil`.
 
 - [Rapport d'architecture](rapport.pdf)
